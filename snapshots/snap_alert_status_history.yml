@@ -1,0 +1,12 @@
+version: 2
+
+snapshots: 
+   - name: snap_alert_status_history
+     relation: ref('int_aml_alerts')
+     config:
+       target_database: DNB_AML_DB
+       target_schema: semantic
+       unique_key: alert_id
+       strategy: timestamp
+       updated_at: updated_at
+       dbt_valid_to_current: (to_date('9999-12-31'))

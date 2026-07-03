@@ -1,0 +1,16 @@
+version: 2
+
+snapshots:
+  - name: snap_sar_status_history
+    relation: ref('int_sar_reports')
+    config:
+      target_database: DNB_AML_DB
+      target_schema: semantic
+      unique_key: sar_id
+      strategy: check
+      check_cols:
+        - sar_status
+        - submitted_to_authority
+        - feedback_received
+      updated_at: created_at
+      dbt_valid_to_current: (to_date('9999-12-31'))

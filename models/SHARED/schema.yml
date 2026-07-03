@@ -1,0 +1,26 @@
+version: 2
+
+models: 
+  - name: customer_transaction_summary
+    config:
+      schema: shared
+
+  - name: mart_alert_case_sar_funnel
+    config:
+      schema: shared
+
+  - name: mart_structuring_detection
+    config:
+      schema: shared
+
+  - name: mart_sar_filing_compliance
+    config:
+      schema: shared
+
+  - name: mart_sanctions_corridor_exposure
+    config:
+      schema: shared
+
+  - name: mart_case_outcomes_effectiveness
+    config:
+      schema: shared

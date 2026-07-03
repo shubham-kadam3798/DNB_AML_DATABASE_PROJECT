@@ -1,0 +1,18 @@
+version: 2
+
+snapshots:
+  - name: snap_customer_risk_history
+    relation: ref('int_customers')
+    config:
+      target_database: DNB_AML_DB
+      target_schema: semantic
+      unique_key: customer_id
+      strategy: check
+      check_cols:
+        - risk_level
+        - kyc_status
+        - pep_flag
+        - sanctions_flag
+        - status
+      updated_at: created_at
+      dbt_valid_to_current: (to_date('9999-12-31'))

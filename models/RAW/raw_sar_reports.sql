@@ -1,0 +1,1 @@
+select * from {{source('source','source_sar_reports')}} 

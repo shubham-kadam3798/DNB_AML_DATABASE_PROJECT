@@ -1,0 +1,12 @@
+version: 2
+
+snapshots:
+  - name: snap_case_status_history
+    relation: ref('int_aml_cases')
+    config:
+      target_database: DNB_AML_DB
+      target_schema: semantic
+      unique_key: case_id
+      strategy: timestamp 
+      updated_at: last_updated 
+      dbt_valid_to_current: (to_date('9999-12-31'))

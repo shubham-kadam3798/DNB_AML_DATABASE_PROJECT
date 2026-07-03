@@ -1,0 +1,13 @@
+version: 2
+
+sources: 
+  - name: source
+    database: DNB_AML_DB
+    schema: source
+    tables:
+      - name: source_transactions
+      - name: source_customers
+      - name: source_sar_reports
+      - name: source_aml_cases
+      - name: source_aml_alerts
+        

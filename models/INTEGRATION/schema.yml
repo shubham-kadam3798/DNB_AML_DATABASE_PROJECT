@@ -1,0 +1,58 @@
+version: 2
+
+
+models: 
+  - name: int_aml_alerts
+    columns:
+      - name: alert_id
+        tests:
+          - not_null
+    config:
+      materialized: table
+      schema: integration
+
+  - name: int_aml_cases
+    columns:
+      - name: case_id
+        tests:
+          - not_null
+    config:
+      materialized: table
+      schema: integration
+      
+
+  - name: int_customers
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+    config:
+      materialized: table
+      schema: integration
+      
+
+
+  - name: int_sar_reports
+    columns:
+      - name: sar_id
+        tests:
+          - not_null
+    config:
+      materialized: table
+      schema: integration
+      
+
+
+  - name: int_transactions
+    columns:
+      - name: transaction_id
+        tests:
+          - not_null
+    config:
+      materialized: table
+      schema: integration
+    
+  - name: int_structuring_pattern
+    config:  
+      materialized: table
+      schema: integration
