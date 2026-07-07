@@ -1,4 +1,4 @@
-{{config (materialized='table') }}
+
 
 WITH sar AS (
     SELECT * FROM {{ ref('int_sar_reports') }}

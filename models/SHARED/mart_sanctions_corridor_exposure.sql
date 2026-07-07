@@ -1,4 +1,4 @@
-{{ config (materialized='table') }}
+
 
 WITH txns AS (
     SELECT * FROM {{ ref('int_transactions') }}

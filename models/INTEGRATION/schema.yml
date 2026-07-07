@@ -7,18 +7,12 @@ models:
       - name: alert_id
         tests:
           - not_null
-    config:
-      materialized: table
-      schema: integration
 
   - name: int_aml_cases
     columns:
       - name: case_id
         tests:
           - not_null
-    config:
-      materialized: table
-      schema: integration
       
 
   - name: int_customers
@@ -26,21 +20,14 @@ models:
       - name: customer_id
         tests:
           - not_null
-    config:
-      materialized: table
-      schema: integration
-      
-
+    
 
   - name: int_sar_reports
     columns:
       - name: sar_id
         tests:
           - not_null
-    config:
-      materialized: table
-      schema: integration
-      
+    
 
 
   - name: int_transactions
@@ -48,11 +35,6 @@ models:
       - name: transaction_id
         tests:
           - not_null
-    config:
-      materialized: table
-      schema: integration
+   
+
     
-  - name: int_structuring_pattern
-    config:  
-      materialized: table
-      schema: integration

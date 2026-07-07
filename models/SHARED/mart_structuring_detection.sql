@@ -1,6 +1,3 @@
-{{ config(
-    materialized = 'table'
-) }}
 
 with structuring as (
     select * from {{ ref('int_structuring_pattern') }}

@@ -27,20 +27,24 @@ clean-targets:         # directories to be removed by `dbt clean`
 # files using the `{{ config(...) }}` macro.
 models:
   DNB_AML_DB_PROJECT:
-    raw:
+    RAW:
       +materialized: table
-      +schema: raw
+      +schema: RAW
       
-    integration:
+    INTEGRATION:
       +materialized: table
-      +schema: integration
+      +schema: INTEGRATION
+      +transient: False
+      +data_retention_period: 5
       
 
-    semantic:
-      +schema: semantic
+    SEMANTIC:
+      +materialized: incremental
+      +schema: SEMANTIC
       
-    shared:
-      +schema: shared
+    SHARED:
+      +materialized: table
+      +schema: SHARED
       
 
     

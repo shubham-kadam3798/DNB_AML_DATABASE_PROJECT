@@ -1,5 +1,4 @@
 {{ config(
-    materialized = 'incremental',
     unique_key = 'transaction_id',
     incremental_strategy = 'delete+insert',
     partition_by = {'field': 'updated_at'}

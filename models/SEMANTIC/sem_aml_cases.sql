@@ -1,4 +1,4 @@
-{{ config (materialized='incremental', 
+{{ config ( 
              unique_key='case_id',
              incremental_strategy = 'merge') }}
 

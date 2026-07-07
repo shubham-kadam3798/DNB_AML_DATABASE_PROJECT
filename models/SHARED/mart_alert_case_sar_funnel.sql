@@ -1,6 +1,4 @@
-{{ config(
-    materialized = 'table'
-) }}
+
 
 with alerts as (
     select * from {{ ref('int_aml_alerts') }}

@@ -1,5 +1,4 @@
-{{ config (materialized='table',
-           schema = 'shared') }}
+
 
 WITH cases AS (
     SELECT * FROM {{ ref('int_aml_cases') }}

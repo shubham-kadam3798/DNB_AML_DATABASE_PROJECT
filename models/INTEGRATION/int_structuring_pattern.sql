@@ -1,4 +1,4 @@
-{{ config(materalized = 'table') }}
+
 
 with suspicious_txns as (
     select

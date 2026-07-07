@@ -1,4 +1,4 @@
-{{ config (materialized='incremental', 
+{{ config ( 
             unique_key='sar_id',
             incremental_strategy = 'merge') }}
 
