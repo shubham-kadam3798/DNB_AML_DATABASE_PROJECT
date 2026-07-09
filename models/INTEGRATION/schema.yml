@@ -8,11 +8,70 @@ models:
         tests:
           - not_null
 
+      - name: case_id
+        tests:
+          - flag_implies_populated:
+              arguments:
+                flag_column: escalated_to_case
+                flag_true_value: 'Y'
+                flag_false_value: 'N'
+                additional_columns:
+                  - alert_id
+              config:
+                severity: error
+
+      - name: risk_score
+        tests:
+          - value_in_range:
+              arguments:
+                min_value: 0
+                max_value: 100
+                inclusive: true
+                additional_columns:
+                  - alert_id
+              config:
+                severity: error
+
+      - name: created_at
+        tests:
+          - late_arriving_record:
+              arguments:
+                business_date_column: alert_date
+                threshold_days: 2
+                additional_columns:
+                  - alert_id
+                  - transaction_id
+              config:
+                severity: warn
+
   - name: int_aml_cases
     columns:
       - name: case_id
         tests:
           - not_null
+
+      - name: sar_id
+        tests:
+          - flag_implies_populated:
+              arguments:
+                flag_column: sar_filed
+                flag_true_value: 'Y'
+                flag_false_value: 'N'
+                additional_columns:
+                  - case_id
+              config:
+                severity: error
+
+      - name: created_at
+        tests:
+          - late_arriving_record:
+              arguments:
+                business_date_column: case_open_date
+                threshold_days: 2
+                additional_columns:
+                  - case_id
+              config:
+                severity: warn
       
 
   - name: int_customers
@@ -20,6 +79,15 @@ models:
       - name: customer_id
         tests:
           - not_null
+      - name: onboarding_date
+        tests:
+          - minimum_adult_age:
+              dob_column: date_of_birth
+              customer_type_column: customer_type
+              customer_type_value: INDIVIDUAL
+              min_age: 18
+              config:
+                severity: warn    
     
 
   - name: int_sar_reports
@@ -27,7 +95,29 @@ models:
       - name: sar_id
         tests:
           - not_null
-    
+
+      - name: num_transactions
+        tests:
+          - positive_value:
+              arguments:
+                min_value: 0
+                additional_columns:
+                  - sar_id
+                  - sar_status
+              config:
+                severity: error
+      
+      - name: created_at
+        tests:
+          - late_arriving_record:
+              arguments:
+                business_date_column: filing_date
+                threshold_days: 3
+                additional_columns:
+                  - sar_id
+                  - case_id
+              config:
+                severity: warn
 
 
   - name: int_transactions
@@ -35,6 +125,50 @@ models:
       - name: transaction_id
         tests:
           - not_null
+
+      - name: amount
+        tests:
+          - positive_value:
+              arguments:
+                min_value: 0
+                additional_columns:
+                  - transaction_id
+                  - transaction_type
+              config:
+                severity: error
+
+      - name: currency
+        tests:
+
+          - accepted_values:
+              arguments:
+                values: ['AED','BRL','CHF','CNY','EUR','GBP','NOK','RUB','SGD','USD']
+              config:
+                severity: warn
+
+      - name: aml_flag_reason
+        tests:
+          - flag_implies_populated:
+              arguments:
+                flag_column: is_flagged
+                flag_true_value: 'Y'
+                flag_false_value: 'N'
+                additional_columns:
+                  - transaction_id
+              config:
+                severity: error
+          
+      - name: created_at
+        tests:
+          - late_arriving_record:
+              arguments:
+                business_date_column: transaction_date
+                threshold_days: 1
+                additional_columns:
+                  - transaction_id
+                  - customer_id
+              config:
+                severity: warn
    
 
     

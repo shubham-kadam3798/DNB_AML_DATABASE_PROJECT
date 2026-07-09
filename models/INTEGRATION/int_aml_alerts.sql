@@ -1,3 +1,7 @@
+{{ config(
+    transient=false,
+    post_hook="alter table {{ this }} set data_retention_time_in_days = 10"
+) }}
 
 WITH deduplicated_alerts AS (
     SELECT 
