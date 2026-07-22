@@ -1,7 +1,7 @@
 {{
   config(
     unique_key = 'transaction_id',
-    incremental_strategy = 'delete+insert',
+    incremental_strategy = 'merge',
     partition_by = {'field': 'updated_at'}
     )
 }}
@@ -9,14 +9,11 @@
 with source as (
 
     SELECT * FROM {{ ref('int_transactions') }}
-    -- Always reprocess the trailing 90 days
+    -- Always reprocess the trailing 90 days ( Late arriving data)
     where updated_at >= current_date - interval '90 days'
 
 )
-SELECT * FROM source
-{% if is_incremental() %}
-  WHERE updated_at > (SELECT COALESCE(MAX(updated_at), '1900-01-01') FROM {{ this }})
-{% endif %}
+select * from source
 
 
 
